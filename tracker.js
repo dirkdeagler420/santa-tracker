@@ -139,7 +139,8 @@ function ui() {
 
   put('s-speed', speed((at(F, t + 500).km - at(F, t - 500).km) * 3600)); put('s-dist', dist(s.km));
   put('s-stops', `${Math.min(F.n, s.i)} of ${F.n}`);
-  put('s-gifts', num(GIFTS * Math.min(1, Math.max(0, (t - F.p[1].arr) / (F.p[F.n].dep - F.p[1].arr)))));
+  const gifts = num(GIFTS * Math.min(1, Math.max(0, (t - F.p[1].arr) / (F.p[F.n].dep - F.p[1].arr))));
+  put('s-gifts', gifts); put('t-gifts', gifts); // panel on wide screens, over the globe on phones
 
   const h = F.p[home.i + 1], same = tfd.format(h.arr) === there(h);
   if (t < h.arr) { put('eta', `Here in ${span(h.arr - t)}`); put('etasub', `He lands in ${h.name} at ${on(h.arr)}${same ? '' : ` your time, ${there(h)} there`}. Be asleep by then.`); }
